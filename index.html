@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkSave | Seus links favoritos</title>
+  <meta name="description" content="Gerenciador de links favoritos com categorias, busca por título ou URL, pré-visualização e destaques.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral">
+      <p class="marca"><span aria-hidden="true">🔖</span> Link<b>Save</b></p>
+      <nav aria-label="Categorias">
+        <ul class="menu" id="menu"></ul>
+      </nav>
+      <button class="nova-cat" id="nova-cat">+ Nova categoria</button>
+    </aside>
+
+    <main class="conteudo">
+      <header class="topo">
+        <button class="icone menu-btn" id="abrir-menu" aria-label="Abrir categorias">☰</button>
+        <div class="busca">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <label class="sr" for="busca">Buscar links</label>
+          <input id="busca" type="search" placeholder="Buscar por título, URL ou descrição…">
+        </div>
+        <button class="btn" id="novo">+ Salvar link</button>
+      </header>
+
+      <div class="barra">
+        <h1 id="titulo">Todos os links</h1>
+        <div class="barra__dir">
+          <label class="sr" for="ordem">Ordenar</label>
+          <select id="ordem">
+            <option value="recentes">Mais recentes</option>
+            <option value="visitados">Mais visitados</option>
+            <option value="az">Título (A–Z)</option>
+          </select>
+          <div class="vista" role="group" aria-label="Visualização">
+            <button data-vista="grade" aria-pressed="true" aria-label="Grade"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></button>
+            <button data-vista="lista" aria-pressed="false" aria-label="Lista"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <ul class="links grade" id="links"></ul>
+    </main>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="dlg-titulo">
+    <form method="dialog" id="form" novalidate>
+      <h2 id="dlg-titulo">Salvar link</h2>
+      <label>URL<input id="f-url" type="url" placeholder="https://…" autocomplete="off"></label>
+      <label>Título<input id="f-titulo" maxlength="90" placeholder="Preenchido pelo endereço, se você deixar em branco"></label>
+      <label>Descrição<textarea id="f-desc" rows="2" maxlength="200" placeholder="Por que esse link é útil?"></textarea></label>
+      <div class="linha">
+        <label>Categoria<select id="f-cat"></select></label>
+        <label class="check"><input type="checkbox" id="f-imp"> ★ Importante</label>
+      </div>
+      <p class="rotulo-previa">Pré-visualização</p>
+      <div class="previa" id="previa"></div>
+      <p class="erro" id="f-erro" role="alert"></p>
+      <div class="acoes">
+        <button type="button" class="link perigo" id="f-excluir" hidden>Excluir</button>
+        <button value="cancelar" formnovalidate class="btn sec">Cancelar</button>
+        <button value="salvar" class="btn">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dlg-cat" aria-labelledby="dc-titulo">
+    <form method="dialog">
+      <h2 id="dc-titulo">Nova categoria</h2>
+      <label>Nome<input id="dc-nome" required maxlength="24"></label>
+      <fieldset><legend>Ícone</legend><div class="emojis" id="dc-emojis"></div></fieldset>
+      <div class="acoes"><button value="cancelar" formnovalidate class="btn sec">Cancelar</button><button value="salvar" class="btn">Criar</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
